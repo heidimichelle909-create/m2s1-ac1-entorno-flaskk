@@ -12,6 +12,22 @@ Una pagina web con Flask y diseño con estilo
 5. Instala las dependencias: `pip install -r requirements.txt`
 6. Crea tu archivo de configuración a partir del ejemplo: en Windows
 `copy .env.example .env`; en macOS/Linux `cp .env.example .env`
+## Addons utilizados
+| Addon | Para qué sirve |
+|-------|----------------|
+| Flask-WTF | Formularios con validaciones |
+| Bootstrap-Flask | Estilo visual de las páginas |
+| Flask-SQLAlchemy | Base de datos SQLite |
+| [tu addon adicional] | [para qué lo usas] |
+## Cómo instalarlo
+1. Clona el repositorio y entra a la carpeta.
+2. Crea y activa un entorno virtual.
+3. Instala las dependencias: `pip install -r requirements.txt`
+4. Copia `.env.example` a `.env` y escribe tu propia `SECRET_KEY`.
+5. Ejecuta la aplicación: `python app.py`
+6. Abre http://127.0.0.1:5000
+## Cómo ejecutar las pruebas
+`python test_app.py`
 ## Ejecución
 `python app.py`
 Abre tu navegador en http://127.0.0.1:5000
