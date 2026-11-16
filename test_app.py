@@ -2,6 +2,7 @@ import unittest
 
 from app import Usuario, app
 
+
 class PruebasApp(unittest.TestCase):
     def setUp(self):
         app.config["WTF_CSRF_ENABLED"] = False
@@ -32,6 +33,7 @@ class PruebasApp(unittest.TestCase):
         texto = respuesta.get_data(as_text=True)
         self.assertEqual(respuesta.status_code, 200)
         self.assertIn("Introduce un correo válido, por ejemplo ana@correo.com", texto)
+
 
 if __name__ == "__main__":
     unittest.main()
