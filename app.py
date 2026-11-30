@@ -5,7 +5,7 @@ from flask_bootstrap import Bootstrap5
 from flask_mail import Mail, Message
 
 from models import Tarea, Usuario, db
-from forms import ContactoForm
+from forms import ContactoForm, TareaForm
 
 load_dotenv()
 
@@ -60,6 +60,27 @@ def contacto():
 def usuarios():
     lista=Usuario.query.order_by(Usuario.id).all()
     return render_template("usuarios.html", usuarios=lista)
+
+@app.route("/tareas/nueva", methods=["GET", "POST"])
+def nueva_tarea():
+    form = TareaForm()
+    if form.validate_on_submit():
+        tarea = Tarea(titulo=form.titulo.data, fecha_limite=form.fecha_limite.data)
+        db.session.add(tarea)
+        db.session.commit()
+        flash(f'Tarea "{tarea.titulo}" guardada.', "success")
+        return redirect(url_for("lista_tareas"))
+    return render_template("nueva_tarea.html", form=form)
+
+@app.route("/tareas")
+def lista_tareas():
+    lista = Tarea.query.order_by(Tarea.id).all()
+    return render_template("lista_tareas.html", tareas=lista)
+
+@app.route("/tareas/<int:id>")
+def detalle_tarea(id):
+    tarea = db.get_or_404(Tarea, id)
+    return render_template("detalle_tarea.html", tarea=tarea)
 
 if __name__ == "__main__":
     app.run(debug=True)

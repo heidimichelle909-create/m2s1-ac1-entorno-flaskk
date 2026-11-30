@@ -12,5 +12,5 @@ class Usuario(db.Model):
 class Tarea(db.Model):
     id =db.Column(db.Integer, primary_key=True)
     titulo = db.Column(db.String(120), nullable=False)
-    fecha_limite = db.Column(db.Date, nullable=False)
+    fecha_limite = db.Column(db.Date, nullable=True)
     completada = db.Column(db.Boolean, default=False, nullable=False)
