@@ -3,8 +3,8 @@ from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, url_for
 from flask_bootstrap import Bootstrap5
 from flask_mail import Mail, Message
-from flask_sqlalchemy import SQLAlchemy
 
+from models import Tarea, Usuario, db
 from forms import ContactoForm
 
 load_dotenv()
@@ -18,16 +18,9 @@ app.config["MAIL_DEFAULT_SENDER"] = "proyecto@ejemplo.com"
 app.config["MAIL_SUPPRESS_SEND"] = True
 
 bootstrap = Bootstrap5(app)
-db = SQLAlchemy(app)
+db.init_app(app)
 mail = Mail(app)
 
-class Usuario(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    nombre = db.Column(db.String(80), nullable=False)
-    correo = db.Column(db.String(120), unique=True, nullable=False)
-
-    def __repr__(self):
-        return f"Usuario('{self.nombre}', '{self.correo}')"
  
 with app.app_context():
     db.create_all()
