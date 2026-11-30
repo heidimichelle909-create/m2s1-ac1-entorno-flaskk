@@ -12,6 +12,7 @@ Una pagina web con Flask y diseño con estilo
 5. Instala las dependencias: `pip install -r requirements.txt`
 6. Crea tu archivo de configuración a partir del ejemplo: en Windows
 `copy .env.example .env`; en macOS/Linux `cp .env.example .env`
+<<<<<<< HEAD
 ## Addons utilizados
 | Addon | Para qué sirve |
 |-------|----------------|
@@ -28,6 +29,8 @@ Una pagina web con Flask y diseño con estilo
 6. Abre http://127.0.0.1:5000
 ## Cómo ejecutar las pruebas
 `python test_app.py`
+=======
+>>>>>>> c5960277dd00e6efeb10770bd2a3c733539781f5
 ## Ejecución
 `python app.py`
 Abre tu navegador en http://127.0.0.1:5000
@@ -45,6 +48,7 @@ adrian-proyecto-flask/
 ├── app.py
 ├── README.md
 └── requirements.txt```
+<<<<<<< HEAD
 ## Actividad clave 3: lista de tareas
 Aplicación web con Flask para crear, ver, editar y eliminar tareas.
 **Regla de negocio:** una tarea no se puede completar sin fecha límite.
@@ -55,3 +59,7 @@ Aplicación web con Flask para crear, ver, editar y eliminar tareas.
 ### Pruebas
 python test_crud.py
 **Autor:** Martinez Ruiz Heidi Michelle · CETIS No. 1
+=======
+## Autor
+Adrian Valerio — Bachillerato Tecnológico en Programación, 3er semestre
+>>>>>>> c5960277dd00e6efeb10770bd2a3c733539781f5
