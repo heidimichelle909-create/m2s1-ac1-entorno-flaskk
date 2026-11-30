@@ -45,5 +45,13 @@ adrian-proyecto-flask/
 ├── app.py
 ├── README.md
 └── requirements.txt```
-## Autor
-Adrian Valerio — Bachillerato Tecnológico en Programación, 3er semestre
+## Actividad clave 3: lista de tareas
+Aplicación web con Flask para crear, ver, editar y eliminar tareas.
+**Regla de negocio:** una tarea no se puede completar sin fecha límite.
+### Cómo ejecutarlo
+1. Activa el entorno virtual.
+2. Copia `.env.example` como `.env` y escribe tu SECRET_KEY.
+3. Ejecuta: flask --app app run --debug
+### Pruebas
+python test_crud.py
+**Autor:** Martinez Ruiz Heidi Michelle · CETIS No. 1
