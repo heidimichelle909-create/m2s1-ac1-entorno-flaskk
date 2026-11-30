@@ -17,7 +17,7 @@ class PruebaCRUD(unittest.TestCase):
             db.create_all()
 
     def crear_tarea(self, titulo="Estudiar", fecha_limite=None):
-        """Ayudante: guarda yuna tarea directo en la base y regresa su id."""
+        """Ayudante: guarda una tarea directo en la base y regresa su id."""
         with app.app_context():
             tarea = Tarea(titulo=titulo, fecha_limite=fecha_limite)
             db.session.add(tarea)
