@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import DateField, StringField, SubmitField
-from wtforms.validators import DataRequired, Email, Optional
+from wtforms.validators import DataRequired, Email, Optional, Length
 
 class ContactoForm(FlaskForm):
     nombre = StringField("Nombre", validators=[DataRequired(message="Escribe tu nombre")])
@@ -14,6 +14,6 @@ class ContactoForm(FlaskForm):
     enviar = SubmitField("Enviar")
 
 class TareaForm(FlaskForm):
-    titulo = StringField("Titulo", validators=[DataRequired(message="Escribe el titulo de la tarea")])
+    titulo = StringField("Titulo", validators=[DataRequired(message="Escribe un titulo"), Length(min=3, message="El titulo debe tener entre 3 y 120 caracteres")])
     fecha_limite = DateField("Fecha limite (opcional)", validators=[Optional()])
     enviar = SubmitField("Enviar")
